@@ -1,14 +1,11 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException
 from pydantic import BaseModel
 import os
-import json
 from datetime import datetime
-from typing import List, Optional
 from groq import Groq
 from dotenv import load_dotenv
-import re
 
-from processor.vector_store_manager import VectorStoreManager
+from processor.lightweight_retriever import LightweightRetriever
 from processor.scheme_service import SchemeService
 
 # Load environment variables
@@ -17,6 +14,7 @@ load_dotenv()
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="RAG Mutual Fund FAQ Chatbot")
+router = APIRouter()
 
 # Add CORS middleware
 app.add_middleware(
@@ -28,9 +26,10 @@ app.add_middleware(
 )
 
 # Initialize services
-vsm = VectorStoreManager()
+vsm = LightweightRetriever()
 scheme_service = SchemeService()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+groq_api_key = os.getenv("GROQ_API_KEY")
+client = Groq(api_key=groq_api_key) if groq_api_key else None
 
 class QueryRequest(BaseModel):
     query: str
@@ -66,11 +65,11 @@ def get_refusal_response() -> QueryResponse:
         is_advice=True
     )
 
-@app.get("/health")
+@router.get("/health")
 def health_check():
     return {"status": "healthy", "timestamp": datetime.now().isoformat()}
 
-@app.post("/ask", response_model=QueryResponse)
+@router.post("/ask", response_model=QueryResponse)
 async def ask_question(request: QueryRequest):
     query = request.query.strip()
     
@@ -82,19 +81,17 @@ async def ask_question(request: QueryRequest):
     # 2. Retrieval
     # Try to find a scheme mentioned in the query
     detected_scheme = scheme_service.get_scheme_by_name(query)
-    
-    # Search vector store for context
-    # Use the scheme name as a filter if detected to improve accuracy
-    where_filter = None
-    if detected_scheme:
-        where_filter = {"scheme_name": detected_scheme["scheme_name"]}
-    
-    search_results = vsm.search(query, n_results=5)
+    scheme_hint = detected_scheme["scheme_name"] if detected_scheme else None
+
+    search_results = vsm.search(query, n_results=5, scheme_hint=scheme_hint)
     context_chunks = search_results['documents'][0]
     metadatas = search_results['metadatas'][0]
     
     if not context_chunks:
         raise HTTPException(status_code=404, detail="No relevant information found.")
+
+    if client is None:
+        raise HTTPException(status_code=500, detail="GROQ_API_KEY is not configured on the server.")
 
     # Select the most relevant official source for citation
     # Prefer HDFC, AMFI, or SEBI over Groww (Groww is for structured data)
@@ -148,6 +145,9 @@ DISCLAIMER: {DISCLAIMER}
     except Exception as e:
         print(f"Groq API Error: {e}")
         raise HTTPException(status_code=500, detail="Error generating response.")
+
+app.include_router(router)
+app.include_router(router, prefix="/api")
 
 if __name__ == "__main__":
     import uvicorn

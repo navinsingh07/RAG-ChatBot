@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'; // Default FastAPI port or Netlify env var
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? 'http://localhost:8000' : '/api'); // Local FastAPI port or same-origin Vercel API
 
 const initialMessages = [
   {
@@ -32,7 +34,7 @@ function App() {
   }, [messages, isLoading]);
 
   const handleSend = async (text) => {
-    const query = (text || input).strip ? (text || input).trim() : (text || input);
+    const query = (text || input).trim();
     if (!query) return;
 
     // Add user message

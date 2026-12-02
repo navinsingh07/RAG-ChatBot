@@ -6,8 +6,6 @@ venv/
 .env
 
 # Data
-data/raw/
-data/schemes/
 data/*.db
 data/vector_store/
 

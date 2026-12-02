@@ -1,13 +1,5 @@
-playwright
-requests
-beautifulsoup4
-httpx
-PyPDF2
-sentence-transformers
-chromadb
-groq
 fastapi
 uvicorn
+groq
 python-dotenv
-pandas
-sqlalchemy
+pydantic
