@@ -94,7 +94,13 @@ function App() {
           <div className="bot-name">HDFC Fund Guide</div>
         </div>
         <div className="header-icons">
-          <span>⟳</span>
+          <span
+            title="Reset conversation"
+            onClick={() => setMessages(initialMessages)}
+            style={{ cursor: 'pointer' }}
+          >
+            ⟳
+          </span>
           <span>⤢</span>
           <span>✕</span>
         </div>
@@ -134,7 +140,12 @@ function App() {
                       {opt}
                     </button>
                   ))}
-                  <button className="option-btn filled">Talk to an expert (External)</button>
+                  <button
+                    className="option-btn filled"
+                    onClick={() => window.open('https://www.hdfcfund.com/investor-services', '_blank', 'noopener,noreferrer')}
+                  >
+                    Talk to an expert (External)
+                  </button>
                 </div>
               )}
             </div>

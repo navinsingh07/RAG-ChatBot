@@ -1,0 +1,4 @@
+What is ELSS and its Lock-in Period (AMFI / SEBI):
+An Equity Linked Savings Scheme (ELSS) is an open-ended equity mutual fund scheme that offers tax deduction benefits under Section 80C of the Income Tax Act, 1961 (up to Rs. 1.5 lakh per financial year under the old tax regime).
+Lock-in Period: ELSS funds have a mandatory statutory lock-in period of 3 years from the date of allotment of units. Investors cannot redeem, switch, or transfer ELSS units before completing 3 years.
+For SIP investments in an ELSS fund, each individual SIP installment is locked in for 3 years from its respective allotment date.

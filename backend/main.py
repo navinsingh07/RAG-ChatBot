@@ -127,7 +127,7 @@ DISCLAIMER: {DISCLAIMER}
                 {"role": "user", "content": user_prompt}
             ],
             temperature=0.1,
-            max_tokens=150
+            max_tokens=250
         )
         
         answer = completion.choices[0].message.content.strip()

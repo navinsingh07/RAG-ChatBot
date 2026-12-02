@@ -1,1 +1,4 @@
-Mutual Funds India Hub for Investors & Distributors | CAMS Online
+How to Download HDFC Mutual Fund Account Statement & Consolidated Account Statement (CAS):
+1. Via HDFC Mutual Fund Portal / App: Log in to the HDFC Mutual Fund Investor Portal (hdfcfund.com) or HDFC MFOnline app using your Folio Number or PAN, navigate to the "Account Statement" or "Statements" section, select the folio, period, and statement type (Account Statement or Capital Gains Statement), and download the PDF.
+2. Via CAMS Online: Visit camsonline.com -> Investor Services -> Mailback Services -> Consolidated Account Statement (CAS) or Capital Gains Statement, enter your registered email address and PAN, set a password for the PDF, and submit to receive the statement by email.
+3. Via MFCentral: Log in at mfcentral.com using your PAN and registered mobile number OTP to view and download consolidated mutual fund statements across AMCs.
