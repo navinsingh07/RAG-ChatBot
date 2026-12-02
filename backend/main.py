@@ -119,8 +119,9 @@ DISCLAIMER: {DISCLAIMER}
     user_prompt = f"CONTEXT:\n{context_text}\n\nQUESTION: {query}"
 
     try:
+        model_name = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=model_name,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
